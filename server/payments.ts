@@ -6,6 +6,7 @@ export type CheckoutItem = {slug:string;quantity:number};
 export type CustomerDetails = {name:string;phone:string;note:string};
 
 export const isCheckoutEnabled = () => {
+  if(process.env.STOREFRONT_DEMO!=='false')return false;
   const key = process.env.STRIPE_SECRET_KEY || '';
   // Payments always use an isolated database, never the CMS database.
   // Missing or invalid configuration keeps the checkout button disabled.

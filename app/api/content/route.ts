@@ -1,4 +1,5 @@
-import { state, json, failure } from '../../../server/cms';
+import {publicSnapshot} from '../../../server/public-content';
+import { json, failure } from '../../../server/cms';
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
@@ -6,7 +7,7 @@ export const runtime = 'nodejs';
 
 export async function GET() {
   try {
-    return json(JSON.parse((await state()).published));
+    return json(await publicSnapshot());
   } catch (error) {
     return failure(error);
   }

@@ -1,3 +1,5 @@
+import {revalidateTag} from 'next/cache';
+import {contentTag} from '../../../../server/public-content';
 import {del,put} from '@vercel/blob';
 import {authorize,sameOrigin,state,save,publish,db,json,failure,HttpError} from '../../../../server/cms';
 export const dynamic='force-dynamic';
@@ -36,7 +38,11 @@ export async function POST(request:Request,{params}:{params:Promise<{action:stri
   let body:any;try{body=JSON.parse(raw)}catch{throw new HttpError(400,'Невалидна заявка.');}
   if(!Number.isInteger(body.version)||body.version<0)throw new HttpError(400,'Невалидна версия.');
   if(action==='draft')return json(await save(body.content,body.version,user));
-  if(action==='publish')return json(await publish(body.version,user));
+  if(action==='publish'){
+    const result=await publish(body.version,user);
+    revalidateTag(contentTag,{expire:0});
+    return json(result);
+  }
   if(action==='restore'){
    if(!Number.isInteger(body.restoreVersion)||body.restoreVersion<0)throw new HttpError(400,'Невалидна версия за възстановяване.');
    const sql=db();const revision=await sql`SELECT content FROM cms_revisions WHERE version=${body.restoreVersion}`;

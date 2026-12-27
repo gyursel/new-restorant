@@ -8,6 +8,7 @@ export const runtime='nodejs';
 export async function POST(request:Request) {
   try {
     sameOrigin(request);
+    if(process.env.STOREFRONT_DEMO!=='false')throw new HttpError(503,'Демо режим. Поръчките са изключени.');
     if (Number(request.headers.get('content-length')||0)>10000)
       throw new HttpError(413,'Твърде голяма заявка.');
     const raw=await request.text();

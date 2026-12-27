@@ -56,6 +56,7 @@ export default async function Page({params}:Props){
   return <>
     {isHome && heroSection && heroSource?.startsWith('/') && <link rel="preload" as="image" href={hero?undefined:heroSource} imageSrcSet={hero?.srcSet} imageSizes={hero?.sizes} fetchPriority="high" media="(max-width: 767px)"/>}
     {isHome && heroSection && media?.head_chef_visible && media?.head_chef_image?.startsWith('/') && <link rel="preload" as="image" href={chef?undefined:media.head_chef_image} imageSrcSet={chef?.srcSet} imageSizes={chef?.sizes} fetchPriority="high" media="(max-width: 767px)"/>}
+    {process.env.STOREFRONT_DEMO!=='false'&&<div role="status" style={{position:'fixed',bottom:0,left:0,zIndex:99999,background:'#191919',color:'white',padding:8}}>Демо меню · Поръчките са изключени</div>}
     <PublicSite initialContent={initialContent}/>
   </>;
 }
